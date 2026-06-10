@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex Amanda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="pokedex-app">
+        <!-- Painel principal da Pokédex com a galeria e painel de detalhes organizados em grid -->
+        <section class="pokedex-panel">
+            <!-- Cabeçalho com logo e campo de pesquisa -->
+            <header class="pokedex-header">
+                <div class="header-brand">
+                    <span class="brand-dot"></span>
+                    <div>
+                        <h1>Pokédex Amanda</h1>
+                        <p>Busque, explore e descubra Pokémons</p>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <label for="searchInput">Pesquisar Pokémon</label>
+                    <div class="search-group">
+                        <input id="searchInput" type="text" placeholder="Digite nome ou número..." autocomplete="off" />
+                        <button id="searchButton" aria-label="Buscar Pokémon">Buscar</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Área da galeria de Pokémon exibindo cards responsivos -->
+            <div class="gallery-wrapper">
+                <div class="gallery-header">
+                    <h2>Todos os Pokémons</h2>
+                    <span id="pokemonCount">0 encontrados</span>
+                </div>
+
+                <div id="pokemonGallery" class="pokemon-gallery"></div>
+            </div>
+        </section>
+
+        <!-- Painel lateral de detalhes do Pokémon selecionado -->
+        <aside class="detail-panel">
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div>
+                        <span class="detail-id">#000</span>
+                        <h2 id="detailName">Selecione um Pokémon</h2>
+                    </div>
+                    <div class="detail-image-placeholder"></div>
+                </div>
+
+                <div class="detail-body">
+                    <div class="detail-types" id="detailTypes"></div>
+
+                    <div class="detail-section">
+                        <h3>Visão geral</h3>
+                        <ul class="detail-list">
+                            <li><strong>Altura:</strong> <span id="detailHeight">-</span></li>
+                            <li><strong>Peso:</strong> <span id="detailWeight">-</span></li>
+                            <li><strong>Experiência:</strong> <span id="detailExp">-</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Habilidades</h3>
+                        <ul id="detailAbilities" class="abilities-list"></ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Descrição</h3>
+                        <p id="detailDescription">Clique em um card para ver as informações completas do Pokémon.</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Evolução</h3>
+                        <div id="evolutionChain" class="evolution-chain">
+                            <p class="evolution-empty">Selecione um Pokémon para ver a cadeia evolutiva.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
