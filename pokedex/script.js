@@ -156,8 +156,20 @@ async function fetchPokemonDetailsById(id) {
 
 // Busca um pokémon pelo nome ou número e atualiza o painel de detalhes
 async function buscarPokemonPorNome(name) {
-    const query = name.trim().toLowerCase();
+    let query = name.trim().toLowerCase();
     if (!query) return;
+
+    // Remove a hashtag caso o usuário pesquise por número com #025
+    query = query.replace(/^#/, '');
+
+    if (!query) return;
+
+    // Primeiro tenta encontrar localmente na lista carregada para evitar erros de formatação
+    const localMatch = allPokemon.find(pokemon => pokemon.name === query || String(pokemon.id) === query);
+    if (localMatch) {
+        showPokemonDetails(localMatch, null);
+        return;
+    }
 
     try {
         const pokemon = await fetchPokemonDetailsById(query);
@@ -739,9 +751,21 @@ function renderGallery(pokemonList) {
 
 // Filtra pokémons pelo nome ou número digitado no campo de pesquisa
 function filterPokemon(query) {
-    const normalized = query.trim().toLowerCase();
+    const normalized = query.trim().toLowerCase().replace(/^#/, '');
     if (!normalized) return allPokemon;
-    return allPokemon.filter(pokemon => pokemon.name.includes(normalized) || String(pokemon.id).includes(normalized));
+    return allPokemon.filter(pokemon => pokemon.name.includes(normalized) || String(pokemon.id) === normalized);
+}
+
+// Pesquisa e renderiza a galeria com a contagem real de resultados
+function searchPokemon() {
+    const query = searchInput.value.trim();
+    const filtered = filterPokemon(query);
+    if (filtered.length === 0) {
+        pokemonGallery.innerHTML = '<p class="error-message">Nenhum Pokémon encontrado.</p>';
+        pokemonCount.textContent = '0 encontrados';
+        return;
+    }
+    renderGallery(filtered);
 }
 
 // Mostra informações completas do pokémon no painel lateral
@@ -837,12 +861,13 @@ async function initializePokedex() {
 
 // Eventos da pesquisa: botão e tecla Enter no teclado
 searchButton.addEventListener('click', () => {
-    buscarPokemonPorNome(searchInput.value);
+    searchPokemon();
 });
 
-searchInput.addEventListener('keypress', event => {
+searchInput.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
-        buscarPokemonPorNome(searchInput.value);
+        event.preventDefault();
+        searchPokemon();
     }
 });
 

@@ -90,6 +90,17 @@ body {
     color: var(--muted);
 }
 
+.generation-note {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-width: 380px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 12px;
+    opacity: 0.85;
+}
+
 /* Caixa de pesquisa com label acima e entrada com botão */
 .search-box {
     width: min(100%, 420px);
